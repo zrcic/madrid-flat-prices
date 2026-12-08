@@ -27,7 +27,7 @@ streamlit run app/streamlit_app.py
 
 ## Hosting
 
-Streamlit Community Cloud, deployed from this repo: main file `app/streamlit_app.py`, Python 3.12.
+Live at **https://madrid-flat-prices-2018.streamlit.app**: Streamlit Community Cloud, deployed from this repo (main file `app/streamlit_app.py`, Python 3.12). Every push to `main` redeploys it.
 
 ## Data
 

@@ -2,6 +2,8 @@
 
 Predicting the asking price of flats in Madrid with a PyTorch neural network and with XGBoost.
 
+**Try the final model:** [madrid-flat-prices-2018.streamlit.app](https://madrid-flat-prices-2018.streamlit.app) (2018 asking prices, with a breakdown of each prediction).
+
 Data: every flat for sale on idealista in the city of Madrid in 2018, from the
 [idealista18](https://github.com/paezha/idealista18) dataset. After cleaning, 62,334 flats with about 40 features each:
 size, rooms, bathrooms, floor, lift, terrace, condition, land registry data on the building, and location.
