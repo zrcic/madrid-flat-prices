@@ -19,14 +19,14 @@ Median error on the test flats (9,212 flats in 4,645 buildings no model learned 
 | XGBoost | 10.4% | 48% | 78% |
 | **XGBoost + location** | **10.2%** | **49%** | **79%** |
 
-XGBoost beats the network by 0.8 points (bootstrap 95% range 0.5 to 1.0, XGBoost better in all 1,000 samples), and beats the estate agent's rule of thumb by 5.6 points. The network has the lower RMSE: smaller misses in euros on the most expensive flats.
+XGBoost beats the network by 0.8 points (bootstrap over test buildings: 95% range 0.5 to 1.0, XGBoost better in all 1,000 samples), and beats the estate agent's rule of thumb by 5.6 points. The network has the lower RMSE: smaller misses in euros on the most expensive flats.
 
 ![Flats for sale in Madrid, colored by asking price per m²](charts/location-map.png)
 
 ## Two things to know about the data
 
 - **Asking prices, not sale prices.** Flats in Spain usually sell a few percent below the asking price.
-- **The same flat appears many times**, under the same ad id across quarters and under new ids when relisted or offered by several agencies. We keep one row per flat and split train, validation and test **by building**. A random split scores about 2 points better, but only because the model has seen the same flat or building before.
+- **The same flat appears many times**, under the same ad id across quarters and under new ids when relisted or offered by several agencies. We keep one row per flat and split train, validation and test **by building**. A random split of all ads scores 8.5% instead of 10.4%, but only because the model has seen the same flat (about 1.4 points) or the same building (about 0.5) before; see `07-compare`, section 7f.
 
 ## Notebooks
 
@@ -38,7 +38,7 @@ XGBoost beats the network by 0.8 points (bootstrap 95% range 0.5 to 1.0, XGBoost
 | `04-neural-network` | PyTorch network: 176 inputs → 256 → 128 → 1, early stopping, a few shapes compared |
 | `05-xgboost` | XGBoost with early stopping, feature importance |
 | `06-location` | prices of nearby flats and metro density; both models retrained |
-| `07-compare` | final scores on the test flats: MAE/RMSE/R², bootstrap, predicted vs real, by price and district, error map, biggest misses |
+| `07-compare` | final scores on the test flats: MAE/RMSE/R², bootstrap, what a careless split would have shown, predicted vs real, by price and district, error map, biggest misses |
 | `08-location-value` | one typical flat placed in every neighborhood: what is location worth? |
 
 Reusable code is in `src/`: loading, cleaning, the split, metrics, location features and both models.
