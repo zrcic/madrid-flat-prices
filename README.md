@@ -38,10 +38,12 @@ XGBoost beats the network by 0.8 points (bootstrap over test buildings: 95% rang
 | `04-neural-network` | PyTorch network: 176 inputs → 256 → 128 → 1, early stopping, a few shapes compared |
 | `05-xgboost` | XGBoost with early stopping, feature importance |
 | `06-location` | prices of nearby flats and metro density; both models retrained |
-| `07-compare` | final scores on the test flats: MAE/RMSE/R², bootstrap, what a careless split would have shown, predicted vs real, by price and district, error map, biggest misses |
+| `07-compare` | final scores on the test flats: MAE/RMSE/R², bootstrap, what a careless split would have shown, predicted vs real, by price and district, error map, biggest misses, why the model predicted a price (per-flat breakdown) |
 | `08-location-value` | one typical flat placed in every neighborhood: what is location worth? |
 
-Reusable code is in `src/`: loading, cleaning, the split, metrics, location features and both models.
+Reusable code is in `src/`: loading, cleaning, the split, metrics, location features, both models and the per-flat explanation (`explain.py`).
+
+`python -m src.export_app ../madrid-flat-price-app` exports the final XGBoost model and the data it needs for the web app.
 
 Import `src.models` before anything that imports torch: XGBoost crashes on macOS if torch is loaded first.
 

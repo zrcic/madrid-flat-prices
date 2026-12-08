@@ -104,6 +104,16 @@ def train_network(train: pd.DataFrame, predict: pd.DataFrame, stop_on: pd.DataFr
     return pd.Series(np.exp(predicted_log), index=predict.index), pd.DataFrame(history)
 
 
+def xgboost_inputs(df: pd.DataFrame, numbers: list, flags: list, category_values: dict) -> pd.DataFrame:
+    """The table XGBoost reads: numbers and flags as float32, categories with a fixed list of values."""
+    X = df[numbers + flags + list(category_values)].copy()
+    for column in numbers + flags:
+        X[column] = X[column].astype("float32")
+    for column, values in category_values.items():
+        X[column] = pd.Categorical(X[column], categories=values)
+    return X
+
+
 def train_xgboost(train: pd.DataFrame, predict: pd.DataFrame, stop_on: pd.DataFrame,
                   numbers: list, flags: list, categories: list,
                   seed: int = 0) -> tuple[pd.Series, xgb.XGBRegressor]:
@@ -112,18 +122,15 @@ def train_xgboost(train: pd.DataFrame, predict: pd.DataFrame, stop_on: pd.DataFr
     Missing values and categories are handled by XGBoost itself.
     """
     all_flats = pd.concat([train, predict, stop_on])
+    category_values = {column: sorted(all_flats[column].unique()) for column in categories}
 
     def inputs(df):
-        X = df[numbers + flags + categories].copy()
-        for column in numbers + flags:
-            X[column] = X[column].astype("float32")
-        for column in categories:
-            X[column] = pd.Categorical(X[column], categories=sorted(all_flats[column].unique()))
-        return X
+        return xgboost_inputs(df, numbers, flags, category_values)
 
     model = xgb.XGBRegressor(max_depth=8, learning_rate=0.03, n_estimators=5000, early_stopping_rounds=200,
                              subsample=0.8, colsample_bytree=0.7, min_child_weight=3,
                              enable_categorical=True, max_cat_to_onehot=1, tree_method="hist",
                              eval_metric="rmse", random_state=seed)
     model.fit(inputs(train), train["log_price"], eval_set=[(inputs(stop_on), stop_on["log_price"])], verbose=False)
+    model.inputs = (numbers, flags, category_values)  # so the same table can be built again (src/explain.py, the app)
     return pd.Series(np.exp(model.predict(inputs(predict))), index=predict.index), model
