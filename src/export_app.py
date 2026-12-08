@@ -1,4 +1,4 @@
-"""Export the XGBoost + location model and the data it needs for the web app.
+"""Export the XGBoost + location model and the data it needs for the web app (app/streamlit_app.py).
 
 Run from the project folder:  python -m src.export_app app
 
