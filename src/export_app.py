@@ -1,6 +1,6 @@
 """Export the XGBoost + location model and the data it needs for the web app.
 
-Run from the project folder:  python -m src.export_app ../madrid-flat-price-app
+Run from the project folder:  python -m src.export_app app
 
 Writes into <app>/assets/:
 - model.ubj           the trained XGBoost model (binary, smaller than JSON) (trained on train, stopped early on validation)

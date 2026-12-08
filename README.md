@@ -43,7 +43,7 @@ XGBoost beats the network by 0.8 points (bootstrap over test buildings: 95% rang
 
 Reusable code is in `src/`: loading, cleaning, the split, metrics, location features, both models and the per-flat explanation (`explain.py`).
 
-`python -m src.export_app ../madrid-flat-price-app` exports the final XGBoost model and the data it needs for the web app.
+`app/` is a small web app (Gradio, hosted on Hugging Face Spaces) that predicts and explains the price of a flat you describe. `python -m src.export_app app` exports the final model and the data it needs into `app/assets/`; see `app/README.md`.
 
 Import `src.models` before anything that imports torch: XGBoost crashes on macOS if torch is loaded first.
 

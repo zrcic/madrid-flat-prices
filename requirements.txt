@@ -9,3 +9,4 @@ scikit-learn
 xgboost
 tqdm
 scipy
+gradio  # only for app/
